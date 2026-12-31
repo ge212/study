@@ -52,6 +52,23 @@ def listar_restaurantes():
         print(f'- {nome_restaurantes} | {categoria} | {ativo}')
     voltar_ao_menu()
 
+def alternar_estado():
+    exibir_texto('Alterando estado do restaurante')
+    nome_restaurante = input('digite o nome do restaurante que dejesa alterar o estado:')
+    restaurantes_encontrado = False
+
+    for restaurante in restaurantes:
+        if nome_restaurante == restaurante['nome']:
+            restaurantes_encontrado = True
+            restaurante['ativo'] = not  restaurante['ativo']
+            mensage = f'o restaurante {nome_restaurante} foi ativado com sucesso ' if restaurante['ativo'] else f'o restaurante foi desativado com sucesso'
+            print(mensage)
+
+    if not restaurantes_encontrado:
+        print('O restaurante não foi encontrado')
+
+    voltar_ao_menu()
+
 def main():
     os.system('cls')
     exibir_nome_do_programa()
@@ -66,7 +83,7 @@ def main():
         elif opcao_escolhida == 2:
             listar_restaurantes()
         elif opcao_escolhida == 3:
-            print('Ativar restaurante')
+            alternar_estado()
         elif opcao_escolhida == 4:
             finalizar_app()
         else:
@@ -79,4 +96,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
     
